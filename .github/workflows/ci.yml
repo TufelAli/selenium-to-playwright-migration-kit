@@ -1,0 +1,43 @@
+name: Migration Kit CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-legacy-compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - run: mvn -f legacy-selenium/pom.xml test-compile
+
+  verify-playwright-parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: playwright-migrated/package-lock.json
+      - working-directory: playwright-migrated
+        run: npm install
+      - working-directory: playwright-migrated
+        run: npx playwright install --with-deps chromium
+      - working-directory: playwright-migrated
+        run: npm test
+      - run: node scripts/verify-parity.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: migration-parity-report
+          path: |
+            parity-report.md
+            playwright-migrated/playwright-report/

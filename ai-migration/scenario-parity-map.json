@@ -1,0 +1,35 @@
+{
+  "module": "CIB Cash Management - Wire & Nostro Portal",
+  "scenarios": [
+    {
+      "legacyId": "SM-01",
+      "legacyTitle": "Valid operator login displays Nostro balances",
+      "playwrightTitlePattern": "[SM-01]",
+      "requiredAssertions": ["dashboard-url", "usd-nostro-visible", "eur-nostro-visible"]
+    },
+    {
+      "legacyId": "SM-02",
+      "legacyTitle": "Invalid operator credentials show inline alert",
+      "playwrightTitlePattern": "[SM-02]",
+      "requiredAssertions": ["login-error-visible", "login-error-text"]
+    },
+    {
+      "legacyId": "SM-03",
+      "legacyTitle": "Submit USD wire payment transitions to PENDING_RELEASE",
+      "playwrightTitlePattern": "[SM-03]",
+      "requiredAssertions": ["wire-status-visible", "wire-status-pending", "dashboard-row-present"]
+    },
+    {
+      "legacyId": "SM-04",
+      "legacyTitle": "Reject wire payment exceeding single-wire limit",
+      "playwrightTitlePattern": "[SM-04]",
+      "requiredAssertions": ["wire-error-visible", "limit-message-text"]
+    },
+    {
+      "legacyId": "SM-05",
+      "legacyTitle": "Payments API returns valid JSON contract and created status",
+      "playwrightTitlePattern": "[SM-05]",
+      "requiredAssertions": ["api-200-accounts", "api-201-payment"]
+    }
+  ]
+}

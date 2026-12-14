@@ -1,0 +1,11 @@
+{
+  "framework": "Legacy Selenium + Cucumber (Sequential)",
+  "totalDurationMs": 14800,
+  "scenarios": [
+    { "id": "SM-01", "title": "Valid operator login displays Nostro balances", "status": "passed", "durationMs": 3100 },
+    { "id": "SM-02", "title": "Invalid operator credentials show inline alert", "status": "passed", "durationMs": 2700 },
+    { "id": "SM-03", "title": "Submit USD wire payment transitions to PENDING_RELEASE", "status": "passed", "durationMs": 4200 },
+    { "id": "SM-04", "title": "Reject wire payment exceeding single-wire limit", "status": "passed", "durationMs": 3300 },
+    { "id": "SM-05", "title": "Payments API returns valid JSON contract and created status", "status": "passed", "durationMs": 1500 }
+  ]
+}
