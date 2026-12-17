@@ -24,6 +24,10 @@ public class LegacyLoginPage {
         driver.findElement(submitButton).click();
     }
 
+    public boolean isErrorDisplayed() {
+        return driver.findElement(errorAlert).isDisplayed();
+    }
+
     public String getErrorText() {
         return driver.findElement(errorAlert).getText();
     }

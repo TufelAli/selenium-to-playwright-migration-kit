@@ -56,7 +56,7 @@ public class LegacyCashManagementSteps {
     @Then("an authentication alert {string} is shown")
     public void verifyLoginAlert(String expected) {
         new WebDriverWait(driver, Duration.ofSeconds(5))
-            .until(d -> d.findElement(By.id("login-error")).isDisplayed());
+            .until(d -> loginPage.isErrorDisplayed());
         assertTrue(loginPage.getErrorText().contains(expected));
     }
 
